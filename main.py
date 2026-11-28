@@ -1224,9 +1224,9 @@ def update():
         camera.rotation += Vec3(mouse.delta.y * 5, mouse.delta.x * 5, 0)
 
     # Print Camera Rotation Coordinates
-    # print(camera.rotation)
+    print(camera.rotation)
     # Print Camera Position Coordinates
-    # print(camera.position)
+    print(camera.position)
 
 # Reference/Citation: https://www.ursinaengine.org/api_reference.html#input_handler
 # Input Function
