@@ -296,6 +296,10 @@ proteus.getPlanet()
 pluto = Planet(color.white, 2, 2, 2, (180, 0, 0), load_texture('pluto.png'), unlit_shader, rotation = Vec3(0, 0, 120))
 pluto.getPlanet()
 
+# Pluto Trail
+tr_pluto = TrailRenderer(size = (pluto.planet.scale_x, pluto.planet.scale_y), segments = 50, fade_speed = 1, parent = pluto.planet, color_gradient = [color.brown, color.brown.tint(-0.5), color.clear])
+trail_renderers.append(tr_pluto)
+
 # Pluto Text
 pluto_text = Text(text = "Pluto", position = (0, 1, 0), parent = pluto.planet, origin = (0, 0), color = color.white, scale = 30, billboard = True)
 
