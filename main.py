@@ -319,6 +319,8 @@ uranus_rings = Entity(model = 'quad', texture = load_texture('uranus_rings.png')
 # Neptune Rings
 neptune_rings = Entity(model = 'quad', texture = load_texture('neptune_rings.png'), scale = (10, 10), thickness = 10, rotation = Vec3(299, 90, 97.77), double_sided = True)
 
+follow_planet = None
+
 # Cube Grid
 # Reference/Citation: https://www.ursinaengine.org/api_reference.html#Grid
 
@@ -1169,6 +1171,11 @@ def update():
     # Relative Charon
     charon.planet.rotate(Vec3(0, 1, 0) * -2, relative_to = pluto.planet)
     
+    #https://www.ursinaengine.org/api_reference.html#camera
+    if follow_planet != None:
+        camera.position = follow_planet.planet.position + Vec3(5, 8, -15)
+        camera.look_at(follow_planet.planet.position)
+            
 # Reference/Citation: https://stackoverflow.com/questions/68065745/left-click-detection-with-ursina, https://www.ursinaengine.org/faq.html  
 # Keyboard Movement 
     # Conditional 'd' Key
@@ -1235,6 +1242,41 @@ def update():
 # Reference/Citation: https://www.ursinaengine.org/api_reference.html#input_handler
 # Input Function
 def input(key):
+    global follow_planet
+    
+     # Click on a planet
+    if key == 'left mouse down':
+        EditorCamera(enabled = False)
+        if mouse.hovered_entity == earth.planet:
+            follow_planet = earth
+
+        elif mouse.hovered_entity == mercury.planet:
+            follow_planet = mercury
+
+        elif mouse.hovered_entity == venus.planet:
+            follow_planet = venus
+
+        elif mouse.hovered_entity == mars.planet:
+            follow_planet = mars
+
+        elif mouse.hovered_entity == jupiter.planet:
+            follow_planet = jupiter
+
+        elif mouse.hovered_entity == saturn.planet:
+            follow_planet = saturn
+
+        elif mouse.hovered_entity == uranus.planet:
+            follow_planet = uranus
+
+        elif mouse.hovered_entity == neptune.planet:
+            follow_planet = neptune
+
+        elif mouse.hovered_entity == pluto.planet:
+            follow_planet = pluto
+            
+    if key == 'i':
+        follow_planet = None
+        
     # Conditional 'escape' Key
     if key == 'escape':
         # Iterate in Trail Renderer List
