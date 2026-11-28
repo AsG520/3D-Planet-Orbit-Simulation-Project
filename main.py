@@ -101,8 +101,6 @@ slider = ThinSlider(max = 100, dynamic = True, position = (-0.25, -0.45))
 # Slider Text
 slider.knob.text_entity.enabled = False
 
-# --- All declared space entities ---
-
 # Moon
 moon = Planet(color.white, 1, 1, 1, (68, 0, 0), load_texture('moon.png'), unlit_shader, rotation = Vec3(0, 0, 6.68))
 moon.getPlanet()
@@ -110,6 +108,9 @@ moon.getPlanet()
 # Sun        
 sun = Planet(color.white, 15, 15, 15, (0, 3, 0), load_texture('sun.png'), lit_with_shadows_shader, rotation = Vec3(0, 0, 7.25))
 sun.getPlanet()
+
+# Sun Text
+sun_text = Text(text = "Sun", position = (0, 0, 0), parent = sun.planet, origin = (0, 0), color = color.white, scale = 10, billboard = True)
     
 # Mercury   
 mercury = Planet(color.white, 3, 3, 3, (20, 0, 0), load_texture('mercury.png'),  unlit_shader, rotation = Vec3(0, 0, 0.034))
@@ -344,6 +345,285 @@ cube_grid.model.generate()
 
 # Cube Grid Opacity
 cube_grid.color = color.rgba(255, 255, 255, 0.20)
+
+# Reference/Citation of on_click Attribute: https://youtu.be/2V8_PaGswg4?si=OpdM5AgZQkzN_pG7
+# Reference/Citation of Tooltip: https://www.ursinaengine.org/api_reference.html#Tooltip
+# Reference/Citation of Planet Statistics: https://nssdc.gsfc.nasa.gov/planetary/factsheet/ 
+
+# Moon Tooltip
+tooltip_moon = Tooltip(
+    '<scale:1.5><white>' + 'Moon' + '<scale:1> \n \n' +
+    '''Mass: <white>0.073 x 10_24 kg<default>\n
+Diameter:<white> 3475 km\n
+Density:<white> 3340 kg/m_3\n
+Gravity:<white> 1.6 m/s_2\n
+Escape Velocity:<white> 2.4 km/s\n
+Rotation Period:<white> 655.7 hours\n
+Length of Day:<white> 708.7 hours\n
+Perihelion:<white> 0.363* x 10^6 km\n
+Aphelion:<white> 0.406* x 10^6 km\n
+Orbital Period:<white> 27.3* days\n
+Orbital Velocity:<white> 1.0* km/s\n
+Orbital Inclination:<white> 5.1 degrees\n
+Orbital Eccentricity:<white> 0.055\n
+Obliquity to Orbit:<white> 6.7 degrees''',
+    # Tooltip Background Color
+    background_color = color.gray,
+    # Tooltip Font
+    font = 'VeraMono.ttf',
+    # Tooltip Wordwrap
+    wordwrap = 50,
+)
+
+# Sun Tooltip
+tooltip_sun = Tooltip(
+    '<scale:1.5><white>' + 'Sun' + '<scale:1> \n \n' +
+    '''Mass: <white>2.0 x 10_30 kg<default>\n
+Diameter:<white> 1,391,400 km\n
+Density:<white> 1,408 kg/m_3\n
+Gravity:<white> 274 m/s_2\n
+Escape Velocity:<white> 617.7 km/s\n
+Rotation Period:<white> 609.1 hours\n
+Length of Day:<white> 9.3 hours\n
+Perihelion:<white> 1.47 x 10^8 km\n
+Aphelion:<white> 1.521 x 10^8 km\n
+Orbital Period:<white> 365.25 days\n
+Orbital Velocity:<white> 230 km/s\n
+Orbital Inclination:<white> 7.25 degrees\n
+Orbital Eccentricity:<white> 0.017\n
+Obliquity to Orbit:<white> 23.44 degrees''',
+    # Tooltip Background Color
+    background_color = color.gray,
+    # Tooltip Font
+    font = 'VeraMono.ttf',
+    # Tooltip Wordwrap
+    wordwrap = 50,
+)
+
+# Mercury Tooltip
+tooltip_mercury = Tooltip(
+    '<scale:1.5><white>' + 'Mercury' + '<scale:1> \n \n' +
+    '''Mass: <white>0.330 x 10_24 kg<default>\n
+Diameter:<white> 4879 km\n
+Density:<white> 5429 kg/m_3\n
+Gravity:<white> 3.7 m/s_2\n
+Escape Velocity:<white> 4.3 km/s\n
+Rotation Period:<white> 1407.6 hours\n
+Length of Day:<white> 4222.6 hours\n
+Perihelion:<white> 46.0 x 10^6 km\n
+Aphelion:<white> 69.8 x 10^6 km\n
+Orbital Period:<white> 88.0 days\n
+Orbital Velocity:<white> 47.4 km/s\n
+Orbital Inclination:<white> 7.0 degrees\n
+Orbital Eccentricity:<white> 0.206\n
+Obliquity to Orbit:<white> 0.034 degrees''',
+    # Tooltip Background Color
+    background_color = color.gray,
+    # Tooltip Font
+    font = 'VeraMono.ttf',
+    # Tooltip Wordwrap
+    wordwrap = 50,
+)
+
+# Venus Tooltip
+tooltip_venus = Tooltip(
+    '<scale:1.5><white>' + 'Venus' + '<scale:1> \n \n' +
+    '''Mass: <white>4.87 x 10_24 kg<default>\n
+Diameter:<white> 12,104 km\n
+Density:<white> 5243 kg/m_3\n
+Gravity:<white> 8.9 m/s_2\n
+Escape Velocity:<white> 10.4 km/s\n
+Rotation Period:<white> -5832.5 hours\n
+Length of Day:<white> 2802.0 hours\n
+Perihelion:<white> 107.5 x 10^6 km\n
+Aphelion:<white> 108.9 x 10^6 km\n
+Orbital Period:<white> 224.7 days\n
+Orbital Velocity:<white> 35.0 km/s\n
+Orbital Inclination:<white> 3.4 degrees\n
+Orbital Eccentricity:<white> 0.007\n
+Obliquity to Orbit:<white> 177.4 degrees''',
+    # Tooltip Background Color
+    background_color = color.gray,
+    # Tooltip Font
+    font = 'VeraMono.ttf',
+    # Tooltip Wordwrap
+    wordwrap = 50,
+)
+
+# Earth Tooltip
+tooltip_earth = Tooltip(
+    '<scale:1.5><white>' + 'Earth' + '<scale:1> \n \n' +
+    '''Mass: <white>5.97 x 10_24 kg<default>\n
+Diameter:<white> 12,756 km\n
+Density:<white> 5514 kg/m_3\n
+Gravity:<white> 9.8 m/s_2\n
+Escape Velocity:<white> 11.2 km/s\n
+Rotation Period:<white> 23.9 hours\n
+Length of Day:<white> 24.0 hours\n
+Perihelion:<white> 147.1 x 10^6 km\n
+Aphelion:<white> 152.1 x 10^6 km\n
+Orbital Period:<white> 365.2 days\n
+Orbital Velocity:<white> 29.8 km/s\n
+Orbital Inclination:<white> 0.0 degrees\n
+Orbital Eccentricity:<white> 0.017\n
+Obliquity to Orbit:<white> 23.4 degrees''',
+    # Tooltip Background Color
+    background_color = color.gray,
+    # Tooltip Font
+    font = 'VeraMono.ttf',
+    # Tooltip Wordwrap
+    wordwrap = 50,
+)
+
+# Mars Tooltip
+tooltip_mars = Tooltip(
+    '<scale:1.5><white>' + 'Mars' + '<scale:1> \n \n' +
+    '''Mass: <white>0.642 x 10_24 kg<default>\n
+Diameter:<white> 6792 km\n
+Density:<white> 3934 kg/m_3\n
+Gravity:<white> 3.7 m/s_2\n
+Escape Velocity:<white> 5.0 km/s\n
+Rotation Period:<white> 24.6 hours\n
+Length of Day:<white> 24.7 hours\n
+Perihelion:<white> 206.7 x 10^6 km\n
+Aphelion:<white> 249.3 x 10^6 km\n
+Orbital Period:<white> 687.0 days\n
+Orbital Velocity:<white> 24.1 km/s\n
+Orbital Inclination:<white> 1.8 degrees\n
+Orbital Eccentricity:<white> 0.094\n
+Obliquity to Orbit:<white> 25.2 degrees''',
+    # Tooltip Background Color
+    background_color = color.gray,
+    # Tooltip Font
+    font = 'VeraMono.ttf',
+    # Tooltip Wordwrap
+    wordwrap = 50,
+)
+
+# Jupiter Tooltip
+tooltip_jupiter = Tooltip(
+    '<scale:1.5><white>' + 'Jupiter' + '<scale:1> \n \n' +
+    '''Mass: <white>1898 x 10_24 kg<default>\n
+Diameter:<white> 142,984 km\n
+Density:<white> 1326 kg/m_3\n
+Gravity:<white> 23.1 m/s_2\n
+Escape Velocity:<white> 59.5 km/s\n
+Rotation Period:<white> 9.9 hours\n
+Length of Day:<white> 9.9 hours\n
+Perihelion:<white> 740.6 x 10^6 km\n
+Aphelion:<white> 816.4 x 10^6 km\n
+Orbital Period:<white> 4331 days\n
+Orbital Velocity:<white> 13.1 km/s\n
+Orbital Inclination:<white> 1.3 degrees\n
+Orbital Eccentricity:<white> 0.049\n
+Obliquity to Orbit:<white> 3.1 degrees''',
+    # Tooltip Background Color
+    background_color = color.gray,
+    # Tooltip Font
+    font = 'VeraMono.ttf',
+    # Tooltip Wordwrap
+    wordwrap = 50,
+)
+
+# Saturn Tooltip
+tooltip_saturn = Tooltip(
+    '<scale:1.5><white>' + 'Saturn' + '<scale:1> \n \n' +
+    '''Mass: <white>568 x 10_24 kg<default>\n
+Diameter:<white> 120,536 km\n
+Density:<white> 687 kg/m_3\n
+Gravity:<white> 9.0 m/s_2\n
+Escape Velocity:<white> 35.5 km/s\n
+Rotation Period:<white> 10.7 hours\n
+Length of Day:<white> 10.7 hours\n
+Perihelion:<white> 1357.6 x 10^6 km\n
+Aphelion:<white> 1506.5 x 10^6 km\n
+Orbital Period:<white> 10,747 days\n
+Orbital Velocity:<white> 9.7 km/s\n
+Orbital Inclination:<white> 2.5 degrees\n
+Orbital Eccentricity:<white> 0.052\n
+Obliquity to Orbit:<white> 26.7 degrees''',
+    # Tooltip Background Color
+    background_color = color.gray,
+    # Tooltip Font
+    font = 'VeraMono.ttf',
+    # Tooltip Wordwrap
+    wordwrap = 50,
+)
+
+# Uranus Tooltip
+tooltip_uranus = Tooltip(
+    '<scale:1.5><white>' + 'Uranus' + '<scale:1> \n \n' +
+    '''Mass: <white>86.8 x 10_24 kg<default>\n
+Diameter:<white> 51,118 km\n
+Density:<white> 1270 kg/m_3\n
+Gravity:<white> 8.7 m/s_2\n
+Escape Velocity:<white> 21.3 km/s\n
+Rotation Period:<white> -17.2 hours\n
+Length of Day:<white> 17.2 hours\n
+Perihelion:<white> 2732.7 x 10^6 km\n
+Aphelion:<white> 3001.4 x 10^6 km\n
+Orbital Period:<white> 30,589 days\n
+Orbital Velocity:<white> 6.8 km/s\n
+Orbital Inclination:<white> 0.8 degrees\n
+Orbital Eccentricity:<white> 0.047\n
+Obliquity to Orbit:<white> 97.8 degrees''',
+    # Tooltip Background Color
+    background_color = color.gray,
+    # Tooltip Font
+    font = 'VeraMono.ttf',
+    # Tooltip Wordwrap
+    wordwrap = 50,
+)
+
+# Neptune Tooltip
+tooltip_neptune = Tooltip(
+    '<scale:1.5><white>' + 'Neptune' + '<scale:1> \n \n' +
+    '''Mass: <white>102 x 10_24 kg<default>\n
+Diameter:<white> 49,528 km\n
+Density:<white> 1638 kg/m_3\n
+Gravity:<white> 11.0 m/s_2\n
+Escape Velocity:<white> 23.5 km/s\n
+Rotation Period:<white> 16.1 hours\n
+Length of Day:<white> 16.1 hours\n
+Perihelion:<white> 4471.1 x 10^6 km\n
+Aphelion:<white> 4558.9 x 10^6 km\n
+Orbital Period:<white> 59,800 days\n
+Orbital Velocity:<white> 5.4 km/s\n
+Orbital Inclination:<white> 1.8 degrees\n
+Orbital Eccentricity:<white> 0.010\n
+Obliquity to Orbit:<white> 28.3 degrees''',
+    # Tooltip Background Color
+    background_color = color.gray,
+    # Tooltip Font
+    font = 'VeraMono.ttf',
+    # Tooltip Wordwrap
+    wordwrap = 50,
+)
+
+# Pluto Tooltip
+tooltip_pluto = Tooltip(
+    '<scale:1.5><white>' + 'Pluto' + '<scale:1> \n \n' +
+    '''Mass: <white>0.0130 x 10_24 kg<default>\n
+Diameter:<white> 2376 km\n
+Density:<white> 1850 kg/m_3\n
+Gravity:<white> 0.6 m/s_2\n
+Escape Velocity:<white> 1.2 km/s\n
+Rotation Period:<white> -153.3 hours\n
+Length of Day:<white> 153.3 hours\n
+Perihelion:<white> 4436.8 x 10^6 km\n
+Aphelion:<white> 7375.9 x 10^6 km\n
+Orbital Period:<white> 90,560 days\n
+Orbital Velocity:<white> 4.7 km/s\n
+Orbital Inclination:<white> 17.2 degrees\n
+Orbital Eccentricity:<white> 0.244\n
+Obliquity to Orbit:<white> 119.5 degrees''',
+    # Tooltip Background Color
+    background_color = color.gray,
+    # Tooltip Font
+    font = 'VeraMono.ttf',
+    # Tooltip Wordwrap
+    wordwrap = 50,
+)
 
 # Light Mode Button
 light_mode = Button(scale = 0.05, color = color.white, x = -0.63, y = -0.45, text = 'L', text_color = color.black)
