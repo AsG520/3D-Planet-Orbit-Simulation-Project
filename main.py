@@ -754,15 +754,67 @@ dark_mode = Button(scale = 0.05, color = color.gray, x = -0.63, y = -0.38, text 
 def light():
     # White Window Color
     window.color = color.white
+    # Window FPS Counter Color
+    window.fps_counter.color = color.black
+    # Slider Knob Color
+    slider.knob.color = color.black
     # Change Cube Grid Color & Opacity
     cube_grid.color = color.rgba(0, 0, 0, 0.20)
+    # Sun Text Black Color
+    sun_text.color = color.black
+    # Mercury Text Black Color
+    mercury_text.color = color.black
+    # Venus Text Black Color
+    venus_text.color = color.black
+    # Earth Text Black Color
+    earth_text.color = color.black
+    # Mars Text Black Color
+    mars_text.color = color.black
+    # Jupiter Text Black Color
+    jupiter_text.color = color.black
+    # Saturn Text Black Color
+    saturn_text.color = color.black
+    # Uranus Text Black Color
+    uranus_text.color = color.black
+    # Neptune Text Black Color
+    neptune_text.color = color.black
+    # Pluto Text Black Colord
+    pluto_text.color = color.black
+    # Cog Button Black Color
+    window.cog_button.color = color.black
 
 # Dark Mode Function
 def dark():
     # Black Window Color
     window.color = color.black
+    # Window FPS Counter Color
+    window.fps_counter.color = color.white
+    # Slider Knob Color
+    slider.knob.color = color.gray
     # Change Cube Grid Color & Opacity
     cube_grid.color = color.rgba(255, 255, 255, 0.20)
+    # Sun Text White Color
+    sun_text.color = color.white
+    # Mercury Text White Color
+    mercury_text.color = color.white
+    # Venus Text White Color
+    venus_text.color = color.white
+    # Earth Text White Color
+    earth_text.color = color.white
+    # Mars Text White Color
+    mars_text.color = color.white
+    # Jupiter Text White Color
+    jupiter_text.color = color.white
+    # Saturn Text White Color
+    saturn_text.color = color.white
+    # Uranus Text White Color
+    uranus_text.color = color.white
+    # Neptune Text White Color
+    neptune_text.color = color.white
+    # Pluto Text White White
+    pluto_text.color = color.white
+    # Cog Button White Color
+    window.cog_button.color = color.white
 
 # Light Mode Function Listener
 light_mode.on_click = light
