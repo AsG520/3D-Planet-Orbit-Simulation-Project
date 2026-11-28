@@ -625,6 +625,126 @@ Obliquity to Orbit:<white> 119.5 degrees''',
     wordwrap = 50,
 )
 
+# Enable Sun Tooltip
+def tooltip_sun_enter():
+    tooltip_sun.enabled = True
+
+# Disable Sun Tooltip
+def tooltip_sun_exit():
+    tooltip_sun.enabled = False
+
+# Sun Tooltip Function Listener
+sun.planet.on_mouse_enter = tooltip_sun_enter
+sun.planet.on_mouse_exit = tooltip_sun_exit
+
+# Enable Mercury Tooltip
+def tooltip_mercury_enter():
+    tooltip_mercury.enabled = True
+
+# Disable Mercury Tooltip
+def tooltip_mercury_exit():
+    tooltip_mercury.enabled = False
+
+# Mercury Tooltip Function Listener
+mercury.planet.on_mouse_enter = tooltip_mercury_enter
+mercury.planet.on_mouse_exit = tooltip_mercury_exit
+
+# Enable Venus Tooltip
+def tooltip_venus_enter():
+    tooltip_venus.enabled = True
+
+# Disable Venus Tooltip
+def tooltip_venus_exit():
+    tooltip_venus.enabled = False
+
+# Venus Tooltip Function Listener
+venus.planet.on_mouse_enter = tooltip_venus_enter
+venus.planet.on_mouse_exit = tooltip_venus_exit
+
+# Enable Earth Tooltip
+def tooltip_earth_enter():
+    tooltip_earth.enabled = True
+
+# Disable Earth Tooltip
+def tooltip_earth_exit():
+    tooltip_earth.enabled = False
+
+# Earth Tooltip Function Listener
+earth.planet.on_mouse_enter = tooltip_earth_enter
+earth.planet.on_mouse_exit = tooltip_earth_exit
+
+# Enable Mars Tooltip
+def tooltip_mars_enter():
+    tooltip_mars.enabled = True
+
+# Disable Mars Tooltip
+def tooltip_mars_exit():
+    tooltip_mars.enabled = False
+
+# Mars Tooltip Function Listener
+mars.planet.on_mouse_enter = tooltip_mars_enter
+mars.planet.on_mouse_exit = tooltip_mars_exit
+
+# Enable Jupiter Tooltip
+def tooltip_jupiter_enter():
+    tooltip_jupiter.enabled = True
+
+# Disable Jupiter Tooltip
+def tooltip_jupiter_exit():
+    tooltip_jupiter.enabled = False
+
+# Jupiter Tooltip Function Listener
+jupiter.planet.on_mouse_enter = tooltip_jupiter_enter
+jupiter.planet.on_mouse_exit = tooltip_jupiter_exit
+
+# Enable Saturn Tooltip
+def tooltip_saturn_enter():
+    tooltip_saturn.enabled = True
+
+# Disable Saturn Tooltip
+def tooltip_saturn_exit():
+    tooltip_saturn.enabled = False
+
+# Saturn Tooltip Function Listener
+saturn.planet.on_mouse_enter = tooltip_saturn_enter
+saturn.planet.on_mouse_exit = tooltip_saturn_exit
+
+# Enable Uranus Tooltip
+def tooltip_uranus_enter():
+    tooltip_uranus.enabled = True
+
+# Disable Uranus Tooltip
+def tooltip_uranus_exit():
+    tooltip_uranus.enabled = False
+
+# Saturn Uranus Function Listener
+uranus.planet.on_mouse_enter = tooltip_uranus_enter
+uranus.planet.on_mouse_exit = tooltip_uranus_exit
+
+# Enable Neptune Tooltip
+def tooltip_neptune_enter():
+    tooltip_neptune.enabled = True
+
+# Disable Neptune Tooltip
+def tooltip_neptune_exit():
+    tooltip_neptune.enabled = False
+
+# Neptune Uranus Function Listener
+neptune.planet.on_mouse_enter = tooltip_neptune_enter
+neptune.planet.on_mouse_exit = tooltip_neptune_exit
+
+# Enable Pluto Tooltip
+def tooltip_pluto_enter():
+    tooltip_pluto.enabled = True
+
+# Disable Pluto Tooltip
+def tooltip_pluto_exit():
+    tooltip_pluto.enabled = False
+
+# Pluto Uranus Function Listener
+pluto.planet.on_mouse_enter = tooltip_pluto_enter
+pluto.planet.on_mouse_exit = tooltip_pluto_exit
+
 # Light Mode Button
 light_mode = Button(scale = 0.05, color = color.white, x = -0.63, y = -0.45, text = 'L', text_color = color.black)
 # Dark Mode Button
