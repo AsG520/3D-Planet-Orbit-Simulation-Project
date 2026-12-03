@@ -319,11 +319,11 @@ uranus_rings = Entity(model = 'quad', texture = load_texture('uranus_rings.png')
 # Neptune Rings
 neptune_rings = Entity(model = 'quad', texture = load_texture('neptune_rings.png'), scale = (10, 10), thickness = 10, rotation = Vec3(299, 90, 97.77), double_sided = True)
 
+# Initialize Follow Planet Variable
 follow_planet = None
 
 # Cube Grid
 # Reference/Citation: https://www.ursinaengine.org/api_reference.html#Grid
-
 cube_grid = Entity()
 
 # Top Base
@@ -1171,9 +1171,12 @@ def update():
     # Relative Charon
     charon.planet.rotate(Vec3(0, 1, 0) * -2, relative_to = pluto.planet)
     
-    #https://www.ursinaengine.org/api_reference.html#camera
+    # Reference/Citation: https://www.ursinaengine.org/api_reference.html#camera
+    # Enables Follow Planet Feature
     if follow_planet != None:
+        # Update Camera Position Based on Planet Position
         camera.position = follow_planet.planet.position + Vec3(5, 8, -15)
+        # Position Camera Towards Planet
         camera.look_at(follow_planet.planet.position)
             
 # Reference/Citation: https://stackoverflow.com/questions/68065745/left-click-detection-with-ursina, https://www.ursinaengine.org/faq.html  
@@ -1242,39 +1245,44 @@ def update():
 # Reference/Citation: https://www.ursinaengine.org/api_reference.html#input_handler
 # Input Function
 def input(key):
+    # Declared Follow Planet Global Variable
     global follow_planet
     
-     # Click on a planet
+    # Conditional 'left mouse down' Key
     if key == 'left mouse down':
+        # Disable EditorCamera
         EditorCamera(enabled = False)
+        # Hovering Earth
         if mouse.hovered_entity == earth.planet:
             follow_planet = earth
-
+        # Hovering Mercury
         elif mouse.hovered_entity == mercury.planet:
             follow_planet = mercury
-
+        # Hovering Venus
         elif mouse.hovered_entity == venus.planet:
             follow_planet = venus
-
+        # Hovering Mars
         elif mouse.hovered_entity == mars.planet:
             follow_planet = mars
-
+        # Hovering Jupiter
         elif mouse.hovered_entity == jupiter.planet:
             follow_planet = jupiter
-
+        # Hovering Saturn
         elif mouse.hovered_entity == saturn.planet:
             follow_planet = saturn
-
+        # Hovering Uranus
         elif mouse.hovered_entity == uranus.planet:
             follow_planet = uranus
-
+        # Hovering Neptune
         elif mouse.hovered_entity == neptune.planet:
             follow_planet = neptune
-
+        # Hovering Pluto
         elif mouse.hovered_entity == pluto.planet:
             follow_planet = pluto
-            
+
+    # Conditional 'i' Key 
     if key == 'i':
+        # Unfollow Planet
         follow_planet = None
         
     # Conditional 'escape' Key
