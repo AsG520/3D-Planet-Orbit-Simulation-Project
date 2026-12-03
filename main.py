@@ -1162,7 +1162,7 @@ def update():
     # Relative Pluto
     pluto.planet.rotate(Vec3(0, 1, 0) * 2, relative_to = pluto.planet)
 
- # Rotation Radius Charon
+     # Rotation Radius Charon
     radius_charon = 5
     # Rotate Charon X
     charon.planet.x = math.cos(t / 6.387) * radius_charon + pluto.planet.x
