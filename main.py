@@ -74,7 +74,7 @@ class Planet:
             scale_y = self.scale_y,
             # Scale Z
             scale_z = self.scale_z,
-            # Collider for interaction
+            # Collider
             collider = 'sphere'
         ) 
 
