@@ -1,1 +1,12 @@
-# 3D-Planet-Orbit-Simulation
+# 3D Planet Orbit Simulation Project
+
+## Table of Contents
+- Video Clip of Simulation
+- Visual of Simulation
+- Features in Simulation
+- Math Concepts in Simulation
+- Physics Concepts in Simulation
+- How it Works
+- Requirements
+- How to Run
+- Video Details for Simulation
