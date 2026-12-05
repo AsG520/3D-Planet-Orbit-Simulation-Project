@@ -703,6 +703,10 @@ def light():
     window.fps_counter.color = color.black
     # Slider Knob Color
     slider.knob.color = color.black
+    # Slider horizontal bar Color
+    slider.bg.color = color.black
+    # Slider Text Black Color
+    slider.knob.text_entity.color = color.black
     # Change Cube Grid Color & Opacity
     cube_grid.color = color.rgba(0, 0, 0, 0.20)
     # Sun Text Black Color
@@ -736,6 +740,10 @@ def dark():
     window.fps_counter.color = color.white
     # Slider Knob Color
     slider.knob.color = color.gray
+    # Slider horizontal bar Color
+    slider.bg.color = color.white
+    # Slider Text Black Color
+    slider.knob.text_entity.color = color.white
     # Change Cube Grid Color & Opacity
     cube_grid.color = color.rgba(255, 255, 255, 0.20)
     # Sun Text White Color
