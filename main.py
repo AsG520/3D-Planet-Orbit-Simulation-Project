@@ -97,9 +97,14 @@ t = 0
 
 # Reference/Citation: https://www.ursinaengine.org/api_reference.html#Slider
 # Slider
-slider = ThinSlider(max = 100, dynamic = True, position = (-0.25, -0.45))
+slider = ThinSlider(min = 0, default = 50, max = 100, dynamic = True, position = (-0.25, -0.45))
+
 # Slider Text
-slider.knob.text_entity.enabled = False
+# slider.knob.text_entity.enabled = False
+
+# Resource (convert to String): https: //www.geeksforgeeks.org/python/how-to-change-any-data-type-into-a-string-in-python/
+# Resource (round to two decimal points): https://www.geeksforgeeks.org/python/round-function-python/
+slider.knob.text_entity.text = str(round(slider.value / 50, 1)) + "x"
 
 # Moon
 moon = Planet(color.white, 1, 1, 1, (68, 0, 0), load_texture('moon.png'), unlit_shader, rotation = Vec3(0, 0, 6.68))
@@ -765,37 +770,46 @@ dark_mode.on_click = dark
 def update():
     # Time Variable
     global t
-    # Increment Time
-    t += 0.01
+    # Rotation Speed
+   
+    speed = slider.value / 50
+
+    # Update slider text
+    # Resource (convert to String): https://www.geeksforgeeks.org/python/how-to-change-any-data-type-into-a-string-in-python/
+    # Resource (round to two decimal points): https://www.geeksforgeeks.org/python/round-function-python/
+    slider.knob.text_entity.text = str(round(speed, 2)) + "x"
+
+    # Increment Time Based on Slider
+    t += 0.01 * speed
     
     # Relative Sun
-    sun.planet.rotate(Vec3(0, 1, 0) * -2, relative_to = sun.planet)
+    sun.planet.rotate(Vec3(0, 1, 0) * -2 * speed, relative_to = sun.planet)
     
     # Rotation Radius Moon
     radius_moon = 8
     # Relative Moon 
-    moon.planet.rotate(Vec3(0, 0, 6.68) * -2, relative_to = moon.planet)
+    moon.planet.rotate(Vec3(0, 0, 6.68) * -2 * speed, relative_to = moon.planet)
     # Rotate Moon X
     moon.planet.x = math.cos(t / 0.0748) * radius_moon + earth.planet.x
     # Rotate Moon Z
     moon.planet.z = math.sin(t / 0.0748) * radius_moon + earth.planet.z
     
     # Relative Jupiter Rings
-    jupiter_rings.rotate(Vec3(0, 0, 1) * 2, relative_to = jupiter_rings)
+    jupiter_rings.rotate(Vec3(0, 0, 1) * 2 * speed, relative_to = jupiter_rings)
     # Rotate Jupiter Rings X
     jupiter_rings.x = jupiter.planet.x
     # Rotate Jupiter Rings Z 
     jupiter_rings.z = jupiter.planet.z
     
     # Relative Uranus Rings
-    uranus_rings.rotate(Vec3(0, 0, 1) * -2, relative_to = uranus_rings)
+    uranus_rings.rotate(Vec3(0, 0, 1) * -2 * speed, relative_to = uranus_rings)
     # Rotate Uranus Rings X
     uranus_rings.x = uranus.planet.x
     # Rotate Uranus Rings Z
     uranus_rings.z = uranus.planet.z
     
     # Relative Neptune Rings
-    neptune_rings.rotate(Vec3(0, 0, 1) * 2, relative_to = neptune_rings)
+    neptune_rings.rotate(Vec3(0, 0, 1) * 2 * speed, relative_to = neptune_rings)
     # Rotate Neptune Rings X
     neptune_rings.x = neptune.planet.x
     # Rotate Neptune Rings Z
@@ -808,7 +822,7 @@ def update():
     # Rotate Mercury Z
     mercury.planet.z = math.sin(t / 0.24) * radius_mercury
     # Relative Mercury
-    mercury.planet.rotate(Vec3(0, 1, 0) * -2, relative_to = mercury.planet)
+    mercury.planet.rotate(Vec3(0, 1, 0) * -2 * speed, relative_to = mercury.planet)
     
     # Rotation Radius Venus
     radius_venus = 45
@@ -817,7 +831,7 @@ def update():
     # Rotate Venus Z
     venus.planet.z = math.sin(t / 0.62) * radius_venus
     # Relative Venus
-    venus.planet.rotate(Vec3(0, 1, 0) * 2, relative_to = venus.planet)
+    venus.planet.rotate(Vec3(0, 1, 0) * 2 * speed, relative_to = venus.planet)
     
     # Rotation Radius Earth 
     radius_earth = 65
@@ -826,7 +840,7 @@ def update():
     # Rotate Venus Z
     earth.planet.z = math.sin(t) * radius_earth
     # Relative Earth
-    earth.planet.rotate(Vec3(0, 1, 0) * -2, relative_to = earth.planet)
+    earth.planet.rotate(Vec3(0, 1, 0) * -2 * speed, relative_to = earth.planet)
       
     # Rotation Radius Mars
     radius_mars = 85
@@ -835,7 +849,7 @@ def update():
     # Rotate Mars Z
     mars.planet.z = math.sin(t / 1.88) * radius_mars
     # Relative Mars
-    mars.planet.rotate(Vec3(0, 1, 0) * -2, relative_to = mars.planet)
+    mars.planet.rotate(Vec3(0, 1, 0) * -2 * speed, relative_to = mars.planet)
     
      # Rotation Radius Phobos
     radius_phobos = 5
@@ -844,7 +858,7 @@ def update():
     # Rotate Phobos Z
     phobos.planet.z = math.sin(t / 0.087) * radius_phobos + mars.planet.z
     # Relative Phobos
-    phobos.planet.rotate(Vec3(0, 1, 0) * -2, relative_to = phobos.planet)
+    phobos.planet.rotate(Vec3(0, 1, 0) * -2 * speed, relative_to = phobos.planet)
     
      # Rotation Radius Deimos
     radius_deimos = 8
@@ -853,7 +867,7 @@ def update():
     # Rotate Deimos Z
     deimos.planet.z = math.sin(t / 0.346) * radius_deimos + mars.planet.z
     # Relative Deimos
-    deimos.planet.rotate(Vec3(0, 1, 0) * -2, relative_to = deimos.planet)
+    deimos.planet.rotate(Vec3(0, 1, 0) * -2 * speed, relative_to = deimos.planet)
     
     # Rotation Radius Jupiter
     radius_jupiter = 110
@@ -862,7 +876,7 @@ def update():
     # Rotate Jupiter Z
     jupiter.planet.z = math.sin(t / 11.86) * radius_jupiter
     # Relative Jupiter
-    jupiter.planet.rotate(Vec3(0, 1, 0) * -2, relative_to = jupiter.planet)
+    jupiter.planet.rotate(Vec3(0, 1, 0) * -2 * speed, relative_to = jupiter.planet)
     
     # Rotation Radius Amalthea
     radius_amalthea = 7
@@ -871,7 +885,7 @@ def update():
     # Rotate Amalthea Z
     amalthea.planet.z = math.sin(t / 0.498) * radius_amalthea + jupiter.planet.z
     # Relative Amalthea
-    amalthea.planet.rotate(Vec3(0, 1, 0) * -2, relative_to=jupiter.planet)
+    amalthea.planet.rotate(Vec3(0, 1, 0) * -2 * speed, relative_to=jupiter.planet)
 
     # Rotation Radius Io
     radius_io = 10
@@ -880,7 +894,7 @@ def update():
     # Rotate Io Z
     io.planet.z = math.sin(t / 1.769) * radius_io + jupiter.planet.z
     # Relative Io
-    io.planet.rotate(Vec3(0, 1, 0) * -2, relative_to = jupiter.planet)
+    io.planet.rotate(Vec3(0, 1, 0) * -2 * speed, relative_to = jupiter.planet)
 
     # Rotation Radius Europa
     radius_europa = 14
@@ -889,7 +903,7 @@ def update():
     # Rotate Europa Z
     europa.planet.z = math.sin(t / 3.551) * radius_europa + jupiter.planet.z
     # Relative Europa
-    europa.planet.rotate(Vec3(0, 1, 0) * -2, relative_to = jupiter.planet)
+    europa.planet.rotate(Vec3(0, 1, 0) * -2 * speed, relative_to = jupiter.planet)
 
     # Rotation Radius Ganymede
     radius_ganymede = 18
@@ -898,7 +912,7 @@ def update():
     # Rotate Ganymede Z
     ganymede.planet.z = math.sin(t / 7.155) * radius_ganymede + jupiter.planet.z
     # Relative Ganymede
-    ganymede.planet.rotate(Vec3(0, 1, 0) * -2, relative_to = jupiter.planet)
+    ganymede.planet.rotate(Vec3(0, 1, 0) * -2 * speed, relative_to = jupiter.planet)
 
     # Rotation Radius Callisto
     radius_callisto = 23
@@ -907,7 +921,7 @@ def update():
     # Rotate Callisto Z
     callisto.planet.z = math.sin(t / 16.689) * radius_callisto + jupiter.planet.z
     # Relative Callisto
-    callisto.planet.rotate(Vec3(0, 1, 0) * -2, relative_to = jupiter.planet)
+    callisto.planet.rotate(Vec3(0, 1, 0) * -2 * speed, relative_to = jupiter.planet)
 
     # Rotation Radius Himalia
     radius_himalia = 35
@@ -916,7 +930,7 @@ def update():
     # Rotate Himalia Z
     himalia.planet.z = math.sin(t / 250.566) * radius_himalia + jupiter.planet.z
     # Relative Himalia
-    himalia.planet.rotate(Vec3(0, 1, 0) * -2, relative_to = jupiter.planet)
+    himalia.planet.rotate(Vec3(0, 1, 0) * -2 * speed, relative_to = jupiter.planet)
 
     # Rotation Radius Saturn
     radius_saturn = 135
@@ -925,10 +939,10 @@ def update():
     # Rotate Saturn Z
     saturn.planet.z = math.sin(t / 29.46) * radius_saturn
     # Relative Saturn
-    saturn.planet.rotate(Vec3(0, 1, 0) * -2, relative_to = saturn.planet)
+    saturn.planet.rotate(Vec3(0, 1, 0) * -2 * speed, relative_to = saturn.planet)
 
     # Relative Saturn Rings
-    saturn_rings.rotate(Vec3(0, 0, 1) * 2, relative_to = saturn_rings)
+    saturn_rings.rotate(Vec3(0, 0, 1) * 2 * speed, relative_to = saturn_rings)
     # Rotate Saturn Rings X
     saturn_rings.x = saturn.planet.x
     # Rotate Saturn Rings Z
@@ -941,7 +955,7 @@ def update():
     # Rotate Mimas Z
     mimas.planet.z = math.sin(t / 0.94) * radius_mimas + saturn.planet.z
     # Relative Mimas
-    mimas.planet.rotate(Vec3(0, 1, 0) * -2, relative_to = saturn.planet)
+    mimas.planet.rotate(Vec3(0, 1, 0) * -2 * speed, relative_to = saturn.planet)
 
     # Rotation Radius Enceladus
     radius_enceladus = 11
@@ -950,7 +964,7 @@ def update():
     # Rotate Enceladus Z
     enceladus.planet.z = math.sin(t / 1.37) * radius_enceladus + saturn.planet.z
     # Relative Enceladus
-    enceladus.planet.rotate(Vec3(0, 1, 0) * -2, relative_to = saturn.planet)
+    enceladus.planet.rotate(Vec3(0, 1, 0) * -2 * speed, relative_to = saturn.planet)
 
     # Rotation Radius Tethys
     radius_tethys = 14
@@ -959,7 +973,7 @@ def update():
     # Rotate Tethys Z
     tethys.planet.z = math.sin(t / 1.89) * radius_tethys + saturn.planet.z
     # Relative Tethys
-    tethys.planet.rotate(Vec3(0, 1, 0) * -2, relative_to = saturn.planet)
+    tethys.planet.rotate(Vec3(0, 1, 0) * -2 * speed, relative_to = saturn.planet)
 
     # Rotation Radius Dione
     radius_dione = 17
@@ -968,7 +982,7 @@ def update():
     # Rotate Dione Z
     dione.planet.z = math.sin(t / 2.74) * radius_dione + saturn.planet.z
     # Relative Dione
-    dione.planet.rotate(Vec3(0, 1, 0) * -2, relative_to = saturn.planet)
+    dione.planet.rotate(Vec3(0, 1, 0) * -2 * speed, relative_to = saturn.planet)
 
     # Rotation Radius Rhea
     radius_rhea = 21
@@ -977,7 +991,7 @@ def update():
     # Rotate Rhea Z
     rhea.planet.z = math.sin(t / 4.52) * radius_rhea + saturn.planet.z
     # Relative Rhea
-    rhea.planet.rotate(Vec3(0, 1, 0) * -2, relative_to = saturn.planet)
+    rhea.planet.rotate(Vec3(0, 1, 0) * -2 * speed, relative_to = saturn.planet)
 
     # Rotation Radius Titan
     radius_titan = 26
@@ -986,7 +1000,7 @@ def update():
     # Rotate Titan Z
     titan.planet.z = math.sin(t / 15.95) * radius_titan + saturn.planet.z
     # Relative Titan
-    titan.planet.rotate(Vec3(0, 1, 0) * -2, relative_to = saturn.planet)
+    titan.planet.rotate(Vec3(0, 1, 0) * -2 * speed, relative_to = saturn.planet)
 
     # Rotation Radius Hyperion
     radius_hyperion = 32
@@ -995,7 +1009,7 @@ def update():
     # Rotate Hyperion Z
     hyperion.planet.z = math.sin(t / 21.28) * radius_hyperion + saturn.planet.z
     # Relative Hyperion
-    hyperion.planet.rotate(Vec3(0, 1, 0) * -2, relative_to = saturn.planet)
+    hyperion.planet.rotate(Vec3(0, 1, 0) * -2 * speed, relative_to = saturn.planet)
 
     # Rotation Radius Iapetus
     radius_iapetus = 40
@@ -1004,7 +1018,7 @@ def update():
     # Rotate Iapetus Z
     iapetus.planet.z = math.sin(t / 79.33) * radius_iapetus + saturn.planet.z
     # Relative Iapetus
-    iapetus.planet.rotate(Vec3(0, 1, 0) * -2, relative_to = saturn.planet)
+    iapetus.planet.rotate(Vec3(0, 1, 0) * -2 * speed, relative_to = saturn.planet)
 
     # Rotation Radius Uranus
     radius_uranus = 160
@@ -1013,7 +1027,7 @@ def update():
     # Rotate Uranus Z
     uranus.planet.z = math.sin(t / 84.01) * radius_uranus
     # Relative Uranus
-    uranus.planet.rotate(Vec3(0, 1, 0) * 2, relative_to = uranus.planet)
+    uranus.planet.rotate(Vec3(0, 1, 0) * 2 * speed, relative_to = uranus.planet)
     
     # Rotation Radius Ariel
     radius_ariel = 8
@@ -1022,7 +1036,7 @@ def update():
     # Rotate Ariel Z
     ariel.planet.z = math.sin(t / 2.520379) * radius_ariel + uranus.planet.z
     # Relative Ariel
-    ariel.planet.rotate(Vec3(0, 1, 0) * -2, relative_to = uranus.planet)
+    ariel.planet.rotate(Vec3(0, 1, 0) * -2 * speed, relative_to = uranus.planet)
 
     # Rotation Radius Umbriel
     radius_umbriel = 12
@@ -1031,7 +1045,7 @@ def update():
     # Rotate Umbriel Z
     umbriel.planet.z = math.sin(t / 4.144176) * radius_umbriel + uranus.planet.z
     # Relative Umbriel
-    umbriel.planet.rotate(Vec3(0, 1, 0) * -2, relative_to = uranus.planet)
+    umbriel.planet.rotate(Vec3(0, 1, 0) * -2 * speed, relative_to = uranus.planet)
 
     # Rotation Radius Titania
     radius_titania = 17
@@ -1040,7 +1054,7 @@ def update():
     # Rotate Titania Z
     titania.planet.z = math.sin(t / 8.705867) * radius_titania + uranus.planet.z
     # Relative Titania
-    titania.planet.rotate(Vec3(0, 1, 0) * -2, relative_to = uranus.planet)
+    titania.planet.rotate(Vec3(0, 1, 0) * -2 * speed, relative_to = uranus.planet)
 
     # Rotation Radius Oberon
     radius_oberon = 22
@@ -1049,7 +1063,7 @@ def update():
     # Rotate Oberon Z
     oberon.planet.z = math.sin(t / 13.463234) * radius_oberon + uranus.planet.z
     # Relative Oberon
-    oberon.planet.rotate(Vec3(0, 1, 0) * -2, relative_to = uranus.planet)
+    oberon.planet.rotate(Vec3(0, 1, 0) * -2 * speed, relative_to = uranus.planet)
     
     # Rotation Radius Neptune
     radius_neptune = 185
@@ -1058,7 +1072,7 @@ def update():
     # Rotate Neptune Z
     neptune.planet.z = math.sin(t / 164.8) * radius_neptune
     # Relative Neptune
-    neptune.planet.rotate(Vec3(0, 1, 0) * -2, relative_to = neptune.planet)
+    neptune.planet.rotate(Vec3(0, 1, 0) * -2 * speed, relative_to = neptune.planet)
     
     # Rotation Radius Proteus
     radius_proteus = 8
@@ -1067,7 +1081,7 @@ def update():
     # Rotate Proteus Z
     proteus.planet.z = math.sin(t / 1.122315) * radius_proteus + neptune.planet.z
     # Relative Proteus
-    proteus.planet.rotate(Vec3(0, 1, 0) * -2, relative_to = neptune.planet)
+    proteus.planet.rotate(Vec3(0, 1, 0) * -2 * speed, relative_to = neptune.planet)
 
     # Rotation Radius Triton
     radius_triton = 14
@@ -1076,7 +1090,7 @@ def update():
     # Rotate Triton Z
     triton.planet.z = math.sin(t / -5.876854) * radius_triton + neptune.planet.z
     # Relative Triton
-    triton.planet.rotate(Vec3(0, 1, 0) * -2, relative_to = neptune.planet)
+    triton.planet.rotate(Vec3(0, 1, 0) * -2 * speed, relative_to = neptune.planet)
 
     # Rotation Radius Nereid
     radius_nereid = 35
@@ -1085,7 +1099,7 @@ def update():
     # Rotate Nereid Z
     nereid.planet.z = math.sin(t / 360.13619) * 23.1 + neptune.planet.z
     # Relative Nereid
-    nereid.planet.rotate(Vec3(0, 1, 0) * -2, relative_to = neptune.planet)
+    nereid.planet.rotate(Vec3(0, 1, 0) * -2 * speed, relative_to = neptune.planet)
     
     # Rotation Radius Pluto
     radius_pluto = 210
@@ -1094,7 +1108,7 @@ def update():
     # Rotate Pluto Z
     pluto.planet.z = math.sin(t / 248.0) * radius_pluto
     # Relative Pluto
-    pluto.planet.rotate(Vec3(0, 1, 0) * 2, relative_to = pluto.planet)
+    pluto.planet.rotate(Vec3(0, 1, 0) * 2 * speed, relative_to = pluto.planet)
 
      # Rotation Radius Charon
     radius_charon = 5
@@ -1103,7 +1117,7 @@ def update():
     # Rotate Charon Z
     charon.planet.z = math.sin(t / 6.387) * radius_charon + pluto.planet.z
     # Relative Charon
-    charon.planet.rotate(Vec3(0, 1, 0) * -2, relative_to = pluto.planet)
+    charon.planet.rotate(Vec3(0, 1, 0) * -2 * speed, relative_to = pluto.planet)
     
     # Reference/Citation: https://www.ursinaengine.org/api_reference.html#camera
     # Enables Follow Planet Feature
@@ -1166,15 +1180,15 @@ def update():
         camera.rotation += Vec3(0, -1.0, 0)
 
     # Conditional 'mouse' Key
-    elif (mouse.moving == True):
+    """elif (mouse.moving == True):
         # Reference/Citation: https://www.ursinaengine.org/api_reference.html#mouse
         # Delta Mouse Movement 
-        camera.rotation += Vec3(mouse.delta.y * 5, mouse.delta.x * 5, 0)
+        camera.rotation += Vec3(mouse.delta.y * 5, mouse.delta.x * 5, 0)"""
 
     # Print Camera Rotation Coordinates
-    print(camera.rotation)
+    # print(camera.rotation)
     # Print Camera Position Coordinates
-    print(camera.position)
+    # print(camera.position)
 
 # Reference/Citation: https://www.ursinaengine.org/api_reference.html#input_handler
 # Input Function
@@ -1218,6 +1232,10 @@ def input(key):
     if key == 'i':
         # Unfollow Planet
         follow_planet = None
+        
+    if key == 'b':
+        # Reset Slider to Default Value
+        slider.value = 50
         
     # Conditional 'escape' Key
     if key == 'escape':
