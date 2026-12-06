@@ -21,5 +21,7 @@
 ## How it Works
 
 ## Requirements
+- IDE (e.g., VS Code).
+- Python 3.12
 
 ## How to Run
