@@ -13,6 +13,7 @@
 ## Video Clip of Simulation
 
 ## Visual of Simulation
+<img width="650" height="453" alt="Screenshot 2026-12-26 174911" src="https://github.com/user-attachments/assets/57d31123-bb63-4814-a66e-e8f813e52d2a" />
 
 ## Math Concepts in Simulation
 
